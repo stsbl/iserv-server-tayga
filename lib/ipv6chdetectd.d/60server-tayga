@@ -1,0 +1,18 @@
+#!/bin/bash
+set -e
+. /usr/lib/iserv/ipv6chdetectd-functions
+[ "$IPV6CHDETECTD_PHASE" = configure ] || exit 0
+
+if iservpkginstalled squid; then
+  ipv6_config squid.service reload /etc/squid/squid.conf
+  ipv6_validate squid.service squid -k parse
+fi
+if iservpkginstalled iserv-server-bind; then
+  ipv6_config bind9.service reload /etc/bind/named.conf.options
+  ipv6_validate bind9.service named-checkconf
+fi
+if iservpkginstalled iserv-server-ferm; then
+  ipv6_config ferm.service restart /etc/ferm.d/20iserv.conf
+  ipv6_validate ferm.service ferm --noexec /etc/ferm/ferm.conf
+  ipv6_action ferm.service /usr/lib/iserv/ipv6chdetectd-firewall
+fi

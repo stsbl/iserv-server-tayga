@@ -9,7 +9,7 @@ Homepage: https://it.stsbl.de/
 Package: stsbl-iserv-server-tayga
 Architecture: all
 Conflicts: stsbl-iserv-server-ferm-ipv6
-Depends: iserv-portal (>= 17.11.27-0),
+Depends: ipv6chdetectd (>= 26.10.28.1), iserv-portal (>= 17.11.27-0),
          iserv-server-ferm (>= 18.04.10),
          sipcalc,
          stsbl-iserv-ipv6-support (>= 18.04.10-3),
